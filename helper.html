@@ -150,4 +150,6 @@ $('go').onclick=async()=>{const c=chan();if(!c){$('ch').focus();st('s2','bad','T
 const T=['Test_Marble','rollin_rita','GutterKing','marb1e','SpinCycle','photo_finish','LuckyLoop','tiny_tumbler','bankshot','slowpoke_99'];let ti=0;$('test').onclick=()=>join(T[ti++%10]+(ti>10?ti:''));$('ten').onclick=()=>{for(let i=0;i<10;i++)join(T[ti++%10]+(ti>10?ti:''))};
 $('again').onclick=()=>{for(const n of joined.values())send(CMD.join,n);for(const [k,n] of racers){fresh.add(k);face(n,true)}log('List','sent again, '+joined.size+' names')};
 try{const s=JSON.parse(localStorage.rolloff||'{}');$('ch').value=s.c||'';$('subs').checked=!!s.s;if(s.h)$('hz').value=s.h;if(s.v)for(const i of SET)if(i in s.v){if($(i).type==='checkbox')$(i).checked=s.v[i];else $(i).value=s.v[i]}if(s.n&&Date.now()-s.d<36e5*8)subs=s.n}catch(e){}count();
+// After a reload it connects by itself, once this browser has been allowed to use MIDI before.
+(async()=>{try{if(!chan()||!navigator.permissions)return;const p=await navigator.permissions.query({name:'midi'});if(p.state==='granted'&&!want)$('go').click()}catch(e){}})();
 </script></body></html>
